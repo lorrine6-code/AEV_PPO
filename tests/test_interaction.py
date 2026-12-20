@@ -1,3 +1,10 @@
+# 兼容直接执行脚本和编辑器的“运行 Python 文件”。
+if __name__ == "__main__" and not __package__:
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import unittest, torch
 from experiments.common import scenario, interact
 from decision.baseline_ppo.PPO_Agent import Agent, PPOConfig
