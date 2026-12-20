@@ -1,19 +1,16 @@
 # AEV 联合定价与充电调度 · Baseline PPO
 
-在仓库根目录运行，建议使用 Python 3.12 虚拟环境。以下默认执行短流程验证。
+在 VS Code 打开 experiments/train_baseline.py，修改顶部 TRAIN_UPDATES（默认 100 次 PPO 更新）、POLICY（默认 joint）、SEED 和 RESULTS_DIR，保存后点击运行 Python 文件。无需命令行参数。每次更新默认采集 512 个决策步。复现下方短流程时将 TRAIN_UPDATES 设为 1，分别选择 joint、pricing、charging 运行。训练与评估使用相同的结果目录。同目录同策略重跑会覆盖日志和权重。权重仅供推理。评估自动加入固定、随机及已有的单动作模型。
+
+依赖安装、测试与评估可在仓库根目录执行。评估需先训练 joint。
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m tests.TransportHub_TEST
 python -m unittest discover -v
 python -X utf8 -m tests.test_interaction
-python -m experiments.train_baseline --policy joint --updates 1
-python -m experiments.train_baseline --policy pricing --updates 1
-python -m experiments.train_baseline --policy charging --updates 1
 python -m experiments.evaluate_baseline --days 3
 ```
-
-单轮命令打印 6 个物理步、汇总和决策样本。只训练 joint 也可评估，程序会自动加入固定、随机和已存在的单动作模型。不同实验请给训练和评估指定相同的新目录，例如 --root results/run02。同目录同策略重跑会覆盖旧日志和权重。权重仅供推理，不含优化器。训练日志按 step、episode、update 写入 logs/*.jsonl，末尾未完成的一天只记阶段。模型在 checkpoints/。下方为原环境说明。
 
 ## 决策接口
 

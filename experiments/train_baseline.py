@@ -1,8 +1,21 @@
-import argparse, json
+import json
+import sys
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import torch
 from decision.baseline_ppo.PPO_Agent import Agent, PPOConfig
-from .common import scenario, interact, summary
+from experiments.common import scenario, interact, summary
+
+
+# 在这里修改参数，保存后直接运行本文件。
+TRAIN_UPDATES = 100  # PPO 更新次数，每次默认采集 512 个决策步
+POLICY = "joint"  # joint 联合，pricing 仅定价，charging 仅充电
+SEED = 42
+RESULTS_DIR = PROJECT_ROOT / "results"
 
 
 def train(c, updates, policy, root):
@@ -40,20 +53,14 @@ def train(c, updates, policy, root):
                     env = scenario(c.seed + episode)
             metrics = agent.update(rows)
             record("update", metrics)
-            print(i, metrics)
+            print(f"训练进度 {i}/{updates}", metrics)
             f.flush()
             agent.save(models / f"{policy}.pt")
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("--updates", type=int, default=1)
-    p.add_argument("--seed", type=int, default=42)
-    p.add_argument(
-        "--policy", choices=["joint", "pricing", "charging"], default="joint"
-    )
-    p.add_argument("--root", type=Path, default=Path("results"))
-    a = p.parse_args()
-    if a.updates < 1:
-        p.error("updates 必须为正")
-    train(PPOConfig(seed=a.seed), a.updates, a.policy, a.root)
+    if type(TRAIN_UPDATES) is not int or TRAIN_UPDATES < 1:
+        raise ValueError("TRAIN_UPDATES 必须为正整数")
+    if POLICY not in ("joint", "pricing", "charging"):
+        raise ValueError("POLICY 设置错误")
+    train(PPOConfig(seed=SEED), TRAIN_UPDATES, POLICY, RESULTS_DIR)
