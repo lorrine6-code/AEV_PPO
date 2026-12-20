@@ -1,6 +1,6 @@
 # AEV 联合定价与充电调度 · Baseline PPO
 
-在 VS Code 打开 experiments/train_baseline.py，修改顶部 TRAIN_UPDATES（默认 100 次 PPO 更新）、POLICY（默认 joint）、SEED 和 RESULTS_DIR，保存后点击运行 Python 文件。无需命令行参数。每次更新默认采集 512 个决策步。复现下方短流程时将 TRAIN_UPDATES 设为 1，分别选择 joint、pricing、charging 运行。训练与评估使用相同的结果目录。同目录同策略重跑会覆盖日志和权重。权重仅供推理。评估自动加入固定、随机及已有的单动作模型。
+在 VS Code 打开 experiments/train_baseline.py，修改顶部 TRAIN_UPDATES（默认 1000 次 PPO 更新）、POLICY（默认 joint）、SEED 和 RESULTS_DIR，保存后点击运行 Python 文件。无需命令行参数。每次更新默认采集 512 个决策步。复现下方短流程时将 TRAIN_UPDATES 设为 1，分别选择 joint、pricing、charging 运行。训练与评估使用相同的结果目录。同目录同策略重跑会覆盖日志和权重。权重仅供推理。评估自动加入固定、随机及已有的单动作模型。
 
 依赖安装、测试与评估可在仓库根目录执行。评估需先训练 joint。
 
@@ -11,6 +11,12 @@ python -m unittest discover -v
 python -X utf8 -m tests.test_interaction
 python -m experiments.evaluate_baseline --days 3
 ```
+
+## 训练回报
+
+每条轨迹为一个模拟日（48 步），累计回报为即时奖励的未折扣和。每次更新默认采样 512 步，跨更新的轨迹在结束时计入当轮均值，末尾未完成部分只报告进度。最近 100 条完整轨迹的均值用于观察趋势。将 PRINT_EACH_STEP 设为 True 可显示逐步累计回报。
+
+results/logs/joint_returns.csv 逐轨迹写入，编号从 1 开始。joint.jsonl 保留原始零基轨迹编号和损失指标，step 增加 cumulative_reward，episode 增加 episode_return，update 增加 mean_episode_return。重跑前请备份同名日志及权重。
 
 ## 决策接口
 
