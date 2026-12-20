@@ -1,0 +1,130 @@
+
+========== 30 -> 35 min ==========
+初始状态 {'time': 30, 'markup': 0.0, 'beta': 0.0, 'mean_soc': 0.5770000000000001, 'soc_bins': [0, 1, 2, 0, 2], 'mean_wait': [5.0, 5.0], 'waiting_soc': 0.1, 'AEV': {0: 1, 1: 3, 2: 1, 3: 0}, 'BCS': {'total': 2, 'used': 1, 'free': 1, 'util': 0.5, 'queue': []}, 'Passenger': {0: 0, 1: 1, 2: 1, 3: 1, 4: 1, 5: 0, 6: 0, 7: 0}, 'Bus': {0: 1, 1: 1}, 'ev_queue': [1], 'bus_queue': [2], 'idle': [2, 3, 5], 'bus_capacity': 2, 'next_scheduled_wait': 0, 'total_soc': 2.8850000000000002}
+AEV {'ID': 1, 'soc': 0.98, 'evstate': 0, 'needservesoc': 0.0, 'passenger': None}
+AEV {'ID': 2, 'soc': 0.2, 'evstate': 1, 'needservesoc': 0.0, 'passenger': None}
+AEV {'ID': 3, 'soc': 0.8, 'evstate': 1, 'needservesoc': 0.0, 'passenger': None}
+AEV {'ID': 4, 'soc': 0.405, 'evstate': 2, 'needservesoc': 0.01, 'passenger': 3}
+AEV {'ID': 5, 'soc': 0.5, 'evstate': 1, 'needservesoc': 0.0, 'passenger': None}
+Passenger {'ID': 1, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 30, 'bus_access': True, 'vot': 30, 'bus_bias': -50, 'ev_travel_time': 15, 'bus_travel_time': 5, 'arrival_time': 25, 'state': 1, 'queuetime': 5, 'entered': 25, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': None}
+Passenger {'ID': 2, 'need_serveSOC': 0.01, 'accept_addprice': 1.0, 'max_queuetime': 30, 'bus_access': True, 'vot': 30, 'bus_bias': 100, 'ev_travel_time': 5, 'bus_travel_time': 10, 'arrival_time': 25, 'state': 2, 'queuetime': 5, 'entered': 25, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': None}
+Passenger {'ID': 3, 'need_serveSOC': 0.06, 'accept_addprice': 1.0, 'max_queuetime': 60, 'bus_access': False, 'vot': 30, 'bus_bias': 0, 'ev_travel_time': 20, 'bus_travel_time': 10, 'arrival_time': 15, 'state': 3, 'queuetime': 0, 'entered': None, 'carrier': 4, 'remaining_travel_time': 5, 'switches': 0, 'fare': 40, 'exit_reason': None}
+Passenger {'ID': 4, 'need_serveSOC': 0.1, 'accept_addprice': 1.0, 'max_queuetime': 60, 'bus_access': True, 'vot': 30, 'bus_bias': 0, 'ev_travel_time': 15, 'bus_travel_time': 15, 'arrival_time': 20, 'state': 4, 'queuetime': 0, 'entered': None, 'carrier': 2, 'remaining_travel_time': 5, 'switches': 0, 'fare': 2, 'exit_reason': None}
+Bus {'ID': 1, 'capacity': 2, 'cycle_time': 15, 'remaining': 0, 'riders': ()}
+Bus {'ID': 2, 'capacity': 2, 'cycle_time': 15, 'remaining': 5, 'riders': (4,)}
+
+[E01] 决策更新
+  (markup,beta) (0.0, 0.0) -> (0.2, 0.4)
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5770000000000001, "soc_bins": [0, 1, 2, 0, 2], "mean_wait": [5.0, 5.0], "waiting_soc": 0.1, "AEV": {"0": 1, "1": 3, "2": 1, "3": 0}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": []}, "Passenger": {"0": 0, "1": 1, "2": 1, "3": 1, "4": 1, "5": 0, "6": 0, "7": 0}, "Bus": {"0": 1, "1": 1}, "ev_queue": [1], "bus_queue": [2], "idle": [2, 3, 5], "bus_capacity": 2, "next_scheduled_wait": 0, "total_soc": 2.8850000000000002}
+
+[E02] 乘客到达
+  新增 {'ID': 5, 'need_serveSOC': 0.1, 'accept_addprice': 1.0, 'max_queuetime': 60, 'bus_access': False, 'vot': 30, 'bus_bias': 0, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 0, 'queuetime': 0, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': None}
+  新增 {'ID': 6, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 30, 'bus_access': True, 'vot': 30, 'bus_bias': -50, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 0, 'queuetime': 0, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': None}
+  新增 {'ID': 7, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 0, 'bus_access': True, 'vot': 30, 'bus_bias': -50, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 0, 'queuetime': 0, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': None}
+  新增 {'ID': 8, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 30, 'bus_access': False, 'vot': 30, 'bus_bias': 0, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 0, 'queuetime': 0, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': None}
+  新增 {'ID': 9, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 30, 'bus_access': True, 'vot': 30, 'bus_bias': -50, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 0, 'queuetime': 0, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': None}
+  新增人数 5
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5770000000000001, "soc_bins": [0, 1, 2, 0, 2], "mean_wait": [5.0, 5.0], "waiting_soc": 0.1, "AEV": {"0": 1, "1": 3, "2": 1, "3": 0}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": []}, "Passenger": {"0": 5, "1": 1, "2": 1, "3": 1, "4": 1, "5": 0, "6": 0, "7": 0}, "Bus": {"0": 1, "1": 1}, "ev_queue": [1], "bus_queue": [2], "idle": [2, 3, 5], "bus_capacity": 2, "next_scheduled_wait": 0, "total_soc": 2.8850000000000002}
+
+[E03] AEV能源检查
+  EV2 SoC=0.200000, 阈值=0.4
+  1->3
+  EV3 SoC=0.800000, 阈值=0.4
+  EV5 SoC=0.500000, 阈值=0.4
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5770000000000001, "soc_bins": [0, 1, 2, 0, 2], "mean_wait": [5.0, 5.0], "waiting_soc": 0.1, "AEV": {"0": 1, "1": 2, "2": 1, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [2]}, "Passenger": {"0": 5, "1": 1, "2": 1, "3": 1, "4": 1, "5": 0, "6": 0, "7": 0}, "Bus": {"0": 1, "1": 1}, "ev_queue": [1], "bus_queue": [2], "idle": [3, 5], "bus_capacity": 2, "next_scheduled_wait": 0, "total_soc": 2.8850000000000002}
+
+[E04] 服务信息快照及预计等待
+  P1: 预计等待 E=0 B=0 min; AEV报价=46.0000; 公交=2.0
+  P2: 预计等待 E=0 B=0 min; AEV报价=13.6000; 公交=2.0
+  P5: 预计等待 E=0 B=inf min; AEV报价=46.0000; 公交=2.0
+  P6: 预计等待 E=0 B=0 min; AEV报价=46.0000; 公交=2.0
+  P7: 预计等待 E=0 B=0 min; AEV报价=46.0000; 公交=2.0
+  P8: 预计等待 E=0 B=inf min; AEV报价=46.0000; 公交=2.0
+  P9: 预计等待 E=0 B=0 min; AEV报价=46.0000; 公交=2.0
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5770000000000001, "soc_bins": [0, 1, 2, 0, 2], "mean_wait": [5.0, 5.0], "waiting_soc": 0.1, "AEV": {"0": 1, "1": 2, "2": 1, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [2]}, "Passenger": {"0": 5, "1": 1, "2": 1, "3": 1, "4": 1, "5": 0, "6": 0, "7": 0}, "Bus": {"0": 1, "1": 1}, "ev_queue": [1], "bus_queue": [2], "idle": [3, 5], "bus_capacity": 2, "next_scheduled_wait": 0, "total_soc": 2.8850000000000002}
+
+[E05] 新增乘客初始选择（使用E4冻结结果）
+  P5: 0->1; G(E,B)=(53.5, inf); 含转换成本=(53.5, inf); 累计等待=0; 队列时刻=30; 转换=0; 退出原因=None
+  P6: 0->2; G(E,B)=(inf, -43.0); 含转换成本=(inf, -43.0); 累计等待=0; 队列时刻=30; 转换=0; 退出原因=None
+  P7: 0->2; G(E,B)=(inf, -43.0); 含转换成本=(inf, -43.0); 累计等待=0; 队列时刻=30; 转换=0; 退出原因=None
+  P8: 0->7; G(E,B)=(inf, inf); 含转换成本=(inf, inf); 累计等待=0; 队列时刻=None; 转换=0; 退出原因=price_or_access_and_wait
+  P9: 0->2; G(E,B)=(inf, -43.0); 含转换成本=(inf, -43.0); 累计等待=0; 队列时刻=30; 转换=0; 退出原因=None
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5770000000000001, "soc_bins": [0, 1, 2, 0, 2], "mean_wait": [2.5, 1.25], "waiting_soc": 0.2, "AEV": {"0": 1, "1": 2, "2": 1, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [2]}, "Passenger": {"0": 0, "1": 2, "2": 4, "3": 1, "4": 1, "5": 0, "6": 0, "7": 1}, "Bus": {"0": 1, "1": 1}, "ev_queue": [1, 5], "bus_queue": [2, 6, 7, 9], "idle": [3, 5], "bus_capacity": 2, "next_scheduled_wait": 0, "total_soc": 2.8850000000000002}
+
+[E06] 原候车乘客重新选择（使用同一快照）
+  P1: 1->2; G(E,B)=(inf, -45.5); 含转换成本=(inf, -42.5); 累计等待=5; 队列时刻=30; 转换=1; 退出原因=None
+  P2: 2->1; G(E,B)=(16.1, 107.0); 含转换成本=(19.1, 107.0); 累计等待=5; 队列时刻=30; 转换=1; 退出原因=None
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5770000000000001, "soc_bins": [0, 1, 2, 0, 2], "mean_wait": [2.5, 1.25], "waiting_soc": 0.11, "AEV": {"0": 1, "1": 2, "2": 1, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [2]}, "Passenger": {"0": 0, "1": 2, "2": 4, "3": 1, "4": 1, "5": 0, "6": 0, "7": 1}, "Bus": {"0": 1, "1": 1}, "ev_queue": [2, 5], "bus_queue": [1, 6, 7, 9], "idle": [3, 5], "bus_capacity": 2, "next_scheduled_wait": 0, "total_soc": 2.8850000000000002}
+
+[E07] AEV匹配：原代码车辆队列优先，最早能源可行订单
+  EV3 -> P2: SoC=0.800000, 需求=0.01, 收入=13.6000, 乘车剩余=5
+  EV5 -> P5: SoC=0.500000, 需求=0.1, 收入=46.0000, 乘车剩余=15
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5770000000000001, "soc_bins": [0, 1, 2, 0, 2], "mean_wait": [0.0, 1.25], "waiting_soc": 0, "AEV": {"0": 1, "1": 0, "2": 3, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [2]}, "Passenger": {"0": 0, "1": 0, "2": 4, "3": 3, "4": 1, "5": 0, "6": 0, "7": 1}, "Bus": {"0": 1, "1": 1}, "ev_queue": [], "bus_queue": [1, 6, 7, 9], "idle": [], "bus_capacity": 2, "next_scheduled_wait": 0, "total_soc": 2.8850000000000002}
+
+[E08] 公交发车与FCFS登乘
+  B1 登乘 P1: 票价=2.0, 乘车剩余=5
+  B1 登乘 P6: 票价=2.0, 乘车剩余=10
+  发车 1 载客 (1, 6) 容量 2 滞留 [7, 9]
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5770000000000001, "soc_bins": [0, 1, 2, 0, 2], "mean_wait": [0.0, 0.0], "waiting_soc": 0, "AEV": {"0": 1, "1": 0, "2": 3, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [2]}, "Passenger": {"0": 0, "1": 0, "2": 2, "3": 3, "4": 3, "5": 0, "6": 0, "7": 1}, "Bus": {"0": 0, "1": 2}, "ev_queue": [], "bus_queue": [7, 9], "idle": [], "bus_capacity": 0, "next_scheduled_wait": 0, "total_soc": 2.8850000000000002}
+
+[E09] 充电桩分配
+  EV2: 3->0
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5770000000000001, "soc_bins": [0, 1, 2, 0, 2], "mean_wait": [0.0, 0.0], "waiting_soc": 0, "AEV": {"0": 2, "1": 0, "2": 3, "3": 0}, "BCS": {"total": 2, "used": 2, "free": 0, "util": 1.0, "queue": []}, "Passenger": {"0": 0, "1": 0, "2": 2, "3": 3, "4": 3, "5": 0, "6": 0, "7": 1}, "Bus": {"0": 0, "1": 2}, "ev_queue": [], "bus_queue": [7, 9], "idle": [], "bus_capacity": 0, "next_scheduled_wait": 0, "total_soc": 2.8850000000000002}
+
+[E10] AEV运行、乘客到达与车辆回流
+  EV3: SoC 0.800000->0.790000, 服务需求 0.010000->0.000000
+  P2 剩余乘车=0
+  P2: 3->5
+  EV3 回流: 2->1
+  EV4: SoC 0.405000->0.395000, 服务需求 0.010000->0.000000
+  P3 剩余乘车=0
+  P3: 3->5
+  EV4 回流: 2->3
+  EV5: SoC 0.500000->0.483333, 服务需求 0.100000->0.083333
+  P5 剩余乘车=10
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5696666666666668, "soc_bins": [0, 2, 1, 1, 1], "mean_wait": [0.0, 0.0], "waiting_soc": 0, "AEV": {"0": 2, "1": 1, "2": 1, "3": 1}, "BCS": {"total": 2, "used": 2, "free": 0, "util": 1.0, "queue": [4]}, "Passenger": {"0": 0, "1": 0, "2": 2, "3": 1, "4": 3, "5": 2, "6": 0, "7": 1}, "Bus": {"0": 0, "1": 2}, "ev_queue": [], "bus_queue": [7, 9], "idle": [3], "bus_capacity": 0, "next_scheduled_wait": 0, "total_soc": 2.8483333333333336}
+
+[E11] 充电推进（仅E9结束时充电的车辆）
+  EV1: 0.980000->1.000000, state=1
+  EV2: 0.200000->0.233333, state=0
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5803333333333334, "soc_bins": [0, 2, 1, 1, 1], "mean_wait": [0.0, 0.0], "waiting_soc": 0, "AEV": {"0": 1, "1": 2, "2": 1, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [4]}, "Passenger": {"0": 0, "1": 0, "2": 2, "3": 1, "4": 3, "5": 2, "6": 0, "7": 1}, "Bus": {"0": 0, "1": 2}, "ev_queue": [], "bus_queue": [7, 9], "idle": [3, 1], "bus_capacity": 0, "next_scheduled_wait": 0, "total_soc": 2.901666666666667}
+
+[E12] 公交运行、乘客下车与回场
+  B1/P1: state=6, 乘车剩余=0
+  B1/P6: state=4, 乘车剩余=5
+  B1: 周转 15->10; 载客=(6,); state=1
+  B2/P4: state=6, 乘车剩余=0
+  B2: 周转 5->0; 载客=(); state=0
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5803333333333334, "soc_bins": [0, 2, 1, 1, 1], "mean_wait": [0.0, 0.0], "waiting_soc": 0, "AEV": {"0": 1, "1": 2, "2": 1, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [4]}, "Passenger": {"0": 0, "1": 0, "2": 2, "3": 1, "4": 1, "5": 2, "6": 2, "7": 1}, "Bus": {"0": 1, "1": 1}, "ev_queue": [], "bus_queue": [7, 9], "idle": [3, 1], "bus_capacity": 2, "next_scheduled_wait": 0, "total_soc": 2.901666666666667}
+
+[E13] 候车时间更新与超时退出
+  P7: 等待 0->5, 上限=0, state=7
+  P9: 等待 0->5, 上限=30, state=2
+  集合状态: {"time": 30, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5803333333333334, "soc_bins": [0, 2, 1, 1, 1], "mean_wait": [0.0, 5.0], "waiting_soc": 0, "AEV": {"0": 1, "1": 2, "2": 1, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [4]}, "Passenger": {"0": 0, "1": 0, "2": 1, "3": 1, "4": 1, "5": 2, "6": 2, "7": 2}, "Bus": {"0": 1, "1": 1}, "ev_queue": [], "bus_queue": [9], "idle": [3, 1], "bus_capacity": 2, "next_scheduled_wait": 0, "total_soc": 2.901666666666667}
+
+[E14] 统计刷新、时钟推进及一致性检查
+  阶段统计 {'arrivals': 5, 'initial_aev': 1, 'initial_bus': 3, 'initial_exit': 1, 'exit_choice': 1, 'exit_from_0': 1, 'aev_to_bus': 1, 'bus_to_aev': 1, 'aev_board': 2, 'aev_revenue': 59.6, 'bus_board': 2, 'bus_revenue': 4.0, 'bus_departures': 1, 'charging_waiting_time': 0, 'energy_used': 0.03666666666666667, 'aev_done': 2, 'aev_return': 2, 'energy_charged': 0.053333333333333344, 'charge_done': 1, 'bus_done': 2, 'bus_return': 1, 'bus_waiting_time': 10, 'exit_timeout_from_2': 1, 'exit_timeout': 1, 'exit_total': 2}
+  集合状态: {"time": 35, "markup": 0.2, "beta": 0.4, "mean_soc": 0.5803333333333334, "soc_bins": [0, 2, 1, 1, 1], "mean_wait": [0.0, 5.0], "waiting_soc": 0, "AEV": {"0": 1, "1": 2, "2": 1, "3": 1}, "BCS": {"total": 2, "used": 1, "free": 1, "util": 0.5, "queue": [4]}, "Passenger": {"0": 0, "1": 0, "2": 1, "3": 1, "4": 1, "5": 2, "6": 2, "7": 2}, "Bus": {"0": 1, "1": 1}, "ev_queue": [], "bus_queue": [9], "idle": [3, 1], "bus_capacity": 2, "next_scheduled_wait": 5, "total_soc": 2.901666666666667}
+AEV {'ID': 1, 'soc': 1.0, 'evstate': 1, 'needservesoc': 0.0, 'passenger': None}
+AEV {'ID': 2, 'soc': 0.23333333333333334, 'evstate': 0, 'needservesoc': 0.0, 'passenger': None}
+AEV {'ID': 3, 'soc': 0.79, 'evstate': 1, 'needservesoc': 0.0, 'passenger': None}
+AEV {'ID': 4, 'soc': 0.395, 'evstate': 3, 'needservesoc': 0.0, 'passenger': None}
+AEV {'ID': 5, 'soc': 0.48333333333333334, 'evstate': 2, 'needservesoc': 0.08333333333333334, 'passenger': 5}
+Passenger {'ID': 1, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 30, 'bus_access': True, 'vot': 30, 'bus_bias': -50, 'ev_travel_time': 15, 'bus_travel_time': 5, 'arrival_time': 25, 'state': 6, 'queuetime': 5, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 1, 'fare': 2.0, 'exit_reason': None}
+Passenger {'ID': 2, 'need_serveSOC': 0.01, 'accept_addprice': 1.0, 'max_queuetime': 30, 'bus_access': True, 'vot': 30, 'bus_bias': 100, 'ev_travel_time': 5, 'bus_travel_time': 10, 'arrival_time': 25, 'state': 5, 'queuetime': 5, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 1, 'fare': 13.6, 'exit_reason': None}
+Passenger {'ID': 3, 'need_serveSOC': 0.06, 'accept_addprice': 1.0, 'max_queuetime': 60, 'bus_access': False, 'vot': 30, 'bus_bias': 0, 'ev_travel_time': 20, 'bus_travel_time': 10, 'arrival_time': 15, 'state': 5, 'queuetime': 0, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 40, 'exit_reason': None}
+Passenger {'ID': 4, 'need_serveSOC': 0.1, 'accept_addprice': 1.0, 'max_queuetime': 60, 'bus_access': True, 'vot': 30, 'bus_bias': 0, 'ev_travel_time': 15, 'bus_travel_time': 15, 'arrival_time': 20, 'state': 6, 'queuetime': 0, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 2, 'exit_reason': None}
+Passenger {'ID': 5, 'need_serveSOC': 0.1, 'accept_addprice': 1.0, 'max_queuetime': 60, 'bus_access': False, 'vot': 30, 'bus_bias': 0, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 3, 'queuetime': 0, 'entered': None, 'carrier': 5, 'remaining_travel_time': 10, 'switches': 0, 'fare': 46.0, 'exit_reason': None}
+Passenger {'ID': 6, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 30, 'bus_access': True, 'vot': 30, 'bus_bias': -50, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 4, 'queuetime': 0, 'entered': None, 'carrier': 1, 'remaining_travel_time': 5, 'switches': 0, 'fare': 2.0, 'exit_reason': None}
+Passenger {'ID': 7, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 0, 'bus_access': True, 'vot': 30, 'bus_bias': -50, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 7, 'queuetime': 5, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': 'actual_wait'}
+Passenger {'ID': 8, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 30, 'bus_access': False, 'vot': 30, 'bus_bias': 0, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 7, 'queuetime': 0, 'entered': None, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': 'price_or_access_and_wait'}
+Passenger {'ID': 9, 'need_serveSOC': 0.1, 'accept_addprice': 0.1, 'max_queuetime': 30, 'bus_access': True, 'vot': 30, 'bus_bias': -50, 'ev_travel_time': 15, 'bus_travel_time': 10, 'arrival_time': 30, 'state': 2, 'queuetime': 5, 'entered': 30, 'carrier': None, 'remaining_travel_time': 0, 'switches': 0, 'fare': 0.0, 'exit_reason': None}
+Bus {'ID': 1, 'capacity': 2, 'cycle_time': 15, 'remaining': 10, 'riders': (6,)}
+Bus {'ID': 2, 'capacity': 2, 'cycle_time': 15, 'remaining': 0, 'riders': ()}
+PASS: 14项事件集合属性及固定算例最终个体属性与手工预期一致
+PASS: 14项事件集合属性及固定算例最终个体属性与手工预期一致
+PASS: separate passenger arrival/vehicle return, missed bus, exact SoC, no bus, 30-min wrapper
+PASS: 阶段人数守恒 6+7
+PASS: 零桩、满桩、空车发车、阈值相等、成本并列及连续转换
+PASS: 两阶段统计、重置复现、时间步及实验开关
+PASS: 5 seeds x 120 physical steps = 600 steps

@@ -1,0 +1,6 @@
+PASS: 14项事件集合属性及固定算例最终个体属性与手工预期一致
+PASS: separate passenger arrival/vehicle return, missed bus, exact SoC, no bus, 30-min wrapper
+PASS: 阶段人数守恒 6+7
+PASS: 零桩、满桩、空车发车、阈值相等、成本并列及连续转换
+PASS: 两阶段统计、重置复现、时间步及实验开关
+PASS: 5 seeds x 120 physical steps = 600 steps
