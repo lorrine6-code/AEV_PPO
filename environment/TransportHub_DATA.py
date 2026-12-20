@@ -3,7 +3,7 @@ No real data bundled; all behavioral settings must be supplied by caller.
 """
 
 import random, math
-from TransportHub_ENV import Passenger
+from environment.TransportHub_ENV import Passenger
 
 
 class StageArrivalProvider:

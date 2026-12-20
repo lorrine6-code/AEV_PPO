@@ -1,7 +1,7 @@
 import math, random, argparse
-from TransportHub_ENV import EPS, TransportHub, GameManager, ElectricVehicle, Bus, Passenger
-from TransportHub_CONFIG import Config
-from TransportHub_DATA import StageArrivalProvider
+from environment.TransportHub_ENV import EPS, TransportHub, GameManager, ElectricVehicle, Bus, Passenger
+from environment.TransportHub_CONFIG import Config
+from environment.TransportHub_DATA import StageArrivalProvider
 
 
 def demo(verbose=True):

@@ -1,21 +1,58 @@
-# AEV 与公交竞争环境 V3
+# AEV 联合定价与充电调度 · Baseline PPO
+
+在仓库根目录运行，建议使用 Python 3.12 虚拟环境。以下默认执行短流程验证。
+
+```powershell
+python -m pip install -r requirements.txt
+python -m tests.TransportHub_TEST
+python -m unittest discover -v
+python -X utf8 -m tests.test_interaction
+python -m experiments.train_baseline --policy joint --updates 1
+python -m experiments.train_baseline --policy pricing --updates 1
+python -m experiments.train_baseline --policy charging --updates 1
+python -m experiments.evaluate_baseline --days 3
+```
+
+单轮命令打印 6 个物理步、汇总和决策样本。只训练 joint 也可评估，程序会自动加入固定、随机和已存在的单动作模型。不同实验请给训练和评估指定相同的新目录，例如 --root results/run02。同目录同策略重跑会覆盖旧日志和权重。权重仅供推理，不含优化器。训练日志按 step、episode、update 写入 logs/*.jsonl，末尾未完成的一天只记阶段。模型在 checkpoints/。下方为原环境说明。
+
+## 决策接口
+
+1. experiments/common.py 在每次动作前读取 ENVstate()。decision/mdp/State.py 依次提取时间进度、AEV/公交候车人数、空闲/服务/充电/等桩车辆数、平均 SoC、可用公交容量、距发车分钟、两方式平均等待分钟。归一化分母依次为时域、40、40、四个车队总数、1、总公交容量、发车间隔、两个等待上限。队列可超过参考值。聚合观测未包含逐车剩余任务。默认班次与决策对齐，第10维恒零。
+2. decision/baseline_ppo 中两个独立 128×128 Tanh 网络输出高斯均值及状态价值。训练采样，评估取均值，动作按 (tanh(u)+1)/2 映射为加价比例和充电阈值。存储原始 u，联合对数密度含雅可比。单动作对照仅对可控维计算概率比和熵，另一个维度沿用固定策略 (0.2, 0.4) 对应值。随机策略两维独立均匀采样。
+3. GameManager.update 保持动作 30 分钟。Reward.py 默认 B 为 (AEV收入 − 0.5 × AEV候车人分钟)/1000。A 仅收入，C 额外扣除充电量乘单位 SoC 成本。参数见 PPO_CONFIG.py，均未标定。B 可能激励通过提价减少排队，需联合检查订单量和退出率。
+4. 每次更新采集 512 个决策，跨日重置。日终按有限时域自然终止，无尾值或未完成订单结算。采样段切断保留下一状态价值。GAE 折扣 0.99、λ 0.95，优势标准化，PPO 裁剪 0.2，10 轮随机小批量 64，梯度范数上限 0.5。变换后策略微分熵用重参数化采样估计，可以为负。
+5. 合成日共 48 次决策，07–10 时与 17–20 时每阶段 36 人，其余 12 人。训练从种子 42 逐日递增，评估从 100000 开始，各策略按日共用潜在客流。评估日志含每阶段和整日统计，服务份额按登乘数计算，退出率以到达数为分母，利用率为阶段末快照均值。正式实验应另做多种子长训练并检查日终效应。
+
+## 短流程验证
+
+PyTorch 2.6 CPU，每个学习策略仅更新一次。表中为合成日累计奖励，不能用于推断收敛或算法优劣。
+
+|策略|100000|100001|100002|均值|
+|---|---:|---:|---:|---:|
+|joint|3.7799|4.5079|5.6752|4.6543|
+|pricing|3.7852|4.5511|5.7195|4.6853|
+|charging|7.6975|8.4335|9.7920|8.6410|
+|fixed|7.7685|8.4310|9.7645|8.6547|
+|random|4.1932|4.6550|5.6385|4.8289|
+
+## AEV 与公交竞争环境 V3
 
 依据 Word V3 附录 A、B 重构，保留原 DATA 的九个数据处理函数。Python 3.10+，环境和回归测试仅需标准库。建议解压到 D:\zll\paper4\paper4code 下独立的 paper4_v3 子目录，避免同名旧文件被覆盖。进入该子目录运行以下命令。请勿使用 -O，原型校验依赖 assert。
 
 ```powershell
-python -X utf8 TransportHub_TEST.py
-python -X utf8 TransportHub_TEST.py --trace
+python -X utf8 -m tests.TransportHub_TEST
+python -X utf8 -m tests.TransportHub_TEST --trace
 ```
 
-默认运行固定算例、连续演化、边界、需求适配、重复回合及随机压力测试。--trace 额外打印 14 个事件。参考输出在 validation 目录。
+默认运行固定算例、连续演化、边界、需求适配、重复回合及随机压力测试。--trace 额外打印 14 个事件。参考输出在 results/validation 目录。
 
 ## 一轮仿真
 
 在项目目录的 Python 解释器中执行。示例使用两组 30 分钟潜在到达量，每个阶段独立给出价格容忍度及往返 SoC 的采样权重。
 
 ```python
-from TransportHub_CONFIG import Config
-from TransportHub_ENV import GameManager
+from environment.TransportHub_CONFIG import Config
+from environment.TransportHub_ENV import GameManager
 
 env = GameManager.from_config(
     Config(horizon=60, seed=42),

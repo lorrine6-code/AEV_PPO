@@ -1,7 +1,7 @@
 """双方式枢纽环境。物理步由 TransportHub 管理，决策步由 GameManager 管理。"""
 
 from copy import deepcopy
-from TransportHub_CONFIG import Config
+from environment.TransportHub_CONFIG import Config
 from dataclasses import dataclass, asdict
 from collections import Counter, deque
 import math, json
@@ -751,7 +751,7 @@ class GameManager:
     def reset(self, seed=None):
         if not hasattr(self, "config"):
             raise ValueError("可重置训练入口请使用 GameManager.from_config")
-        from TransportHub_DATA import StageArrivalProvider
+        from environment.TransportHub_DATA import StageArrivalProvider
 
         c = self.config
         self.hub = TransportHub.from_config(c)
